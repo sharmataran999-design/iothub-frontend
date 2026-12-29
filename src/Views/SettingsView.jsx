@@ -18,7 +18,7 @@ export default function SettingsView() {
       try {
         const res = await api.get('fleet/settings/');
         if (res.data) setSettings(res.data);
-      } catch (error) {
+      } catch  {
         console.error("No existing settings found.");
       }
     };
@@ -32,7 +32,7 @@ export default function SettingsView() {
       // Assuming you built a Django view to catch this POST/PUT request
       await api.post('fleet/settings/', settings);
       toast.success('Workspace Settings Saved!');
-    } catch (error) {
+    } catch  {
       toast.error('Failed to save settings.');
     } finally {
       setLoading(false);

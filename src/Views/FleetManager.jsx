@@ -72,14 +72,14 @@ export default function FleetManager() {
     try {
       const response = await api.get('fleet/devices/');
       setFleet(response.data);
-    } catch (error) {
+    } catch {
       console.error("Failed to fetch fleet.");
     } finally {
       setLoading(false);
     }
   };
 
-  useEffect(() => { fetchFleet(); }, []);
+  useEffect(() => {fetchFleet(); }, []);
 
   // Placeholder navigation for when they click "Edit Architecture" on a card
   const navigateToCanvas = (deviceId) => {

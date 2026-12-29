@@ -83,7 +83,7 @@ function App() {
         {/* ── FOOTER ── */}
         <footer className="mt-auto border-t border-[#E2E8F0] bg-white px-8 py-6 flex flex-wrap items-center justify-between gap-4">
           <span className="font-bold text-sm" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-            MACRO<span className="text-[#0EA5E9]">_</span>
+           MACRO<span className="text-[#0EA5E9]">_</span>
           </span>
           <div className="flex gap-6">
             {["Privacy", "Terms", "Status", "API Docs"].map(l => (

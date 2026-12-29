@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useRef, useEffect } from 'react';
+import{ useState, useCallback, useRef, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { 
   ReactFlow, applyNodeChanges, applyEdgeChanges, Background, Controls, Panel, addEdge
@@ -8,7 +8,7 @@ import { api } from '../api/axios';
 import toast from 'react-hot-toast';
 import HardwareNode from "../components/HardwareNode";
 import HardwareSidebar from "../components/HardwareSidebar";
-import { ArrowLeft, LayoutTemplate, X, Copy, Wifi, Lock, Server, Cpu } from 'lucide-react';
+import { ArrowLeft,  X, Copy, Wifi, Lock, Server, Cpu } from 'lucide-react';
 
 const nodeTypes = { hardware: HardwareNode };
 const TEMPLATES = { empty: { nodes: [], edges: [] } };
@@ -59,7 +59,7 @@ export default function HardwareCanvas() {
         } else {
           setNodes([{ id: 'core_1', type: 'hardware', position: { x: 400, y: 250 }, data: { label: 'ESP32 (Brain)', type: 'controller', category: 'brain', hardware_type: 'esp32', board_model: 'esp32_wroom_32' } }]);
         }
-      } catch (err) {
+      } catch  {
         toast.error("Failed to load existing architecture.");
       } finally {
         setIsRestoring(false);
@@ -117,7 +117,7 @@ export default function HardwareCanvas() {
     try {
       await api.post(`fleet/devices/${deviceId}/blueprint/`, blueprint);
       toast.success('Architecture Locked Successfully!', { id: loadId });
-    } catch (err) {
+    } catch{
       toast.error('Sync Failed. Check terminal.', { id: loadId });
     }
   };
@@ -146,7 +146,7 @@ export default function HardwareCanvas() {
     try {
       await navigator.clipboard.writeText(generatedPrompt);
       toast.success('Prompt copied to clipboard!');
-    } catch (err) {
+    } catch  {
       toast.error('Unable to copy prompt.');
     }
   };

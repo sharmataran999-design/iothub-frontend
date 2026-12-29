@@ -24,7 +24,7 @@ export default function ProvisionModal({ isOpen, onClose, onSuccess }) {
       setDeviceId(res.data.id);
       toast.success('Device registered in database.');
       setStep(2); // Move to WiFi setup
-    } catch (err) {
+    } catch  {
       toast.error('Failed to create device.');
     } finally {
       setLoading(false);
@@ -42,8 +42,7 @@ export default function ProvisionModal({ isOpen, onClose, onSuccess }) {
         { 
 
           ssid: ssid, 
-          password: password, 
-          server_ip: serverIp 
+          password: password 
         },
 
         { responseType: 'blob' }
@@ -61,7 +60,7 @@ export default function ProvisionModal({ isOpen, onClose, onSuccess }) {
       toast.success('Firmware downloaded!', { id: toastId });
       onSuccess(); // Refresh the fleet grid
       onClose();   // Close modal
-    } catch (error) {
+    } catch {
       toast.error('Firmware compilation failed.', { id: toastId });
     } finally {
       setLoading(false);

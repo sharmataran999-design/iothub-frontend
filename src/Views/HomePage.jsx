@@ -82,13 +82,16 @@ const FILTERS = ["All", "Online", "Idle", "Offline"];
 
 // Sparkline Component with slower path animation
 function Sparkline({ offline }) {
-  const points = Array.from({ length: 10 }, (_, i) => `${i * 20},${4 + Math.random() * 20}`).join(" ");
+  const points = useMemo(
+    () => Array.from({ length: 10 }, (_, i) => `${i * 20},${4 + Math.random() * 20}`).join(" "),
+    []
+  );
   return (
     <svg viewBox="0 0 180 28" className="w-full h-7 mt-2" preserveAspectRatio="none">
       <motion.polyline
         initial={{ pathLength: 0, opacity: 0 }}
         animate={{ pathLength: 1, opacity: 1 }}
-        transition={{ duration: 2.0, delay: 0.5, ease: "easeInOut" }} // Slower duration & added delay
+        transition={{ duration: 2.0, delay: 0.5, ease: "easeInOut" }}
         points={points}
         fill="none"
         stroke={offline ? "#CBD5E1" : "#0EA5E9"}
@@ -99,7 +102,6 @@ function Sparkline({ offline }) {
   );
 }
 
-// DeviceCard with longer duration and updated stagger delay
 function DeviceCard({ device, index }) {
   const s = statusStyles[device.status];
   return (
@@ -107,10 +109,10 @@ function DeviceCard({ device, index }) {
       layout
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      // Adds a base 0.5s delay, plus 0.1s for each card to create a slow cascade
-      transition={{ duration: 0.8, delay: 0.5 + (index * 0.1), ease: "easeOut" }} 
+      exit={{ opacity: 0, scale: 0.9 }}
+      transition={{ duration: 0.8, delay: 0.5 + index * 0.1, ease: "easeOut" }}
       whileHover={{ y: -5, boxShadow: "0 10px 25px -5px rgba(14, 165, 233, 0.15)" }}
-      className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4 hover:border-[#0EA5E9] transition-all duration-200 cursor-pointer"
+      className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4 hover:border-[#0EA5E9] transition-all duration-200 cursor-none"
     >
       <div className="flex items-center justify-between mb-2">
         <span className="text-xl">🌡️</span>

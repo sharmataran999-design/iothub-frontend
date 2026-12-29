@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { api } from '../api/axios';
-import { ArrowLeft, Activity, Thermometer, Droplets, Gauge, History, TerminalSquare, Lightbulb, Power } from 'lucide-react';
+import { ArrowLeft, Activity, Thermometer, Droplets, Gauge, History, TerminalSquare, Lightbulb } from 'lucide-react';
 import { 
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend 
 } from 'recharts';
@@ -23,9 +23,9 @@ export default function DeviceAnalytics() {
         const response = await api.get(`fleet/devices/${deviceId}/analytics/`);
         
         // Populate the React state with the live PostgreSQL data!
-        setLatestReadings(response.data.latestReadings);
-        setTelemetryHistory(response.data.telemetryHistory);
-        setCommandHistory(response.data.commandHistory);
+        setLatestReadings(response.data?.latestReadings ?? {});
+        setTelemetryHistory(response.data?.telemetryHistory ?? []);
+        setCommandHistory(response.data?.commandHistory ?? []);
         
         setLoading(false);
       } catch (error) {
@@ -60,7 +60,11 @@ export default function DeviceAnalytics() {
   };
 
   if (loading) {
-    return <div className="h-screen w-full bg-[#F8FAFC] flex items-center justify-center text-[#0EA5E9] font-mono">Connecting to Data Stream...</div>;
+    return (
+      <div className="h-screen w-full bg-[#F8FAFC] flex items-center justify-center text-[#0EA5E9] font-mono">
+        Connecting to Data Stream...
+      </div>
+    );
   }
 
   return (
@@ -104,16 +108,14 @@ export default function DeviceAnalytics() {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6 relative z-10">
         
         {/* 1. Digital Twin: Boolean State (Light/Relay) */}
-        {/* We check if relay_01 is 1 (ON) or 'ON' */}
         {(() => {
-          const isLightOn = latestReadings.relay_01 === 1 || latestReadings.relay_01 === "ON";
+          const isLightOn = latestReadings?.relay_01 === 1 || latestReadings?.relay_01 === "ON";
           return (
             <div className={`group relative p-6 rounded-2xl border flex flex-col justify-center overflow-hidden transition-all duration-500 shadow-lg hover:-translate-y-1 ${
               isLightOn 
                 ? 'bg-amber-50 border-amber-200 shadow-amber-500/10' 
                 : 'bg-white/90 border-[#E2E8F0] backdrop-blur-sm'
             }`}>
-              {/* Enhanced glow effect */}
               {isLightOn && (
                 <>
                   <div className="absolute -top-12 -right-12 w-40 h-40 bg-amber-500/20 blur-3xl rounded-full animate-pulse"></div>
@@ -150,7 +152,7 @@ export default function DeviceAnalytics() {
             </div>
             <div>
               <p className="text-slate-500 text-sm font-bold uppercase tracking-wider mb-1">Temperature</p>
-              <h3 className="text-3xl font-bold text-slate-800">{latestReadings.temp_01 || '--'} <span className="text-lg text-slate-500">°C</span></h3>
+              <h3 className="text-3xl font-bold text-slate-800">{latestReadings?.temp_01 ?? '--'} <span className="text-lg text-slate-500">°C</span></h3>
             </div>
           </div>
         </div>
@@ -163,7 +165,7 @@ export default function DeviceAnalytics() {
             </div>
             <div>
               <p className="text-slate-500 text-sm font-bold uppercase tracking-wider mb-1">Humidity</p>
-              <h3 className="text-3xl font-bold text-slate-800">{latestReadings.humidity_01 || '--'} <span className="text-lg text-slate-500">%</span></h3>
+              <h3 className="text-3xl font-bold text-slate-800">{latestReadings?.humidity_01 ?? '--'} <span className="text-lg text-slate-500">%</span></h3>
             </div>
           </div>
         </div>
@@ -176,7 +178,7 @@ export default function DeviceAnalytics() {
             </div>
             <div>
               <p className="text-slate-500 text-sm font-bold uppercase tracking-wider mb-1">Motor (PWM)</p>
-              <h3 className="text-3xl font-bold text-slate-800">{latestReadings.motor_01 || '--'} <span className="text-lg text-slate-500">/ 255</span></h3>
+              <h3 className="text-3xl font-bold text-slate-800">{latestReadings?.motor_01 ?? '--'} <span className="text-lg text-slate-500">/ 255</span></h3>
             </div>
           </div>
         </div>
@@ -243,7 +245,6 @@ export default function DeviceAnalytics() {
                 strokeWidth={4} 
                 dot={{ r: 6, strokeWidth: 3, fill: '#f43f5e' }} 
                 activeDot={{ r: 8, strokeWidth: 0, fill: '#f43f5e' }}
-                fill="url(#tempGradient)"
               />
               <Line 
                 type="monotone" 
@@ -253,7 +254,6 @@ export default function DeviceAnalytics() {
                 strokeWidth={4} 
                 dot={{ r: 6, strokeWidth: 3, fill: '#3b82f6' }} 
                 activeDot={{ r: 8, strokeWidth: 0, fill: '#3b82f6' }}
-                fill="url(#humidityGradient)"
               />
             </LineChart>
           </ResponsiveContainer>
@@ -283,7 +283,7 @@ export default function DeviceAnalytics() {
               </tr>
             </thead>
             <tbody>
-              {commandHistory.map((cmd, index) => (
+              {commandHistory.map((cmd) => (
                 <tr key={cmd.id} className="border-b border-[#E2E8F0] hover:bg-slate-50 transition-all duration-200 hover:-translate-y-0.5">
                   <td className="px-8 py-5 font-mono text-sm text-slate-500">{cmd.timestamp}</td>
                   <td className="px-8 py-5 text-slate-700 font-medium">{cmd.user}</td>

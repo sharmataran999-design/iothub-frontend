@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useRef } from 'react';
+import { useState, useCallback, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ReactFlow, applyNodeChanges, applyEdgeChanges, Background, Controls, Panel, addEdge } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
@@ -54,7 +54,7 @@ export default function AutomationCanvas() {
       // We will build this backend endpoint later!
       await api.post(`fleet/devices/${deviceId}/automations/`, payload);
       toast.success('Rules Active!', { id: loadId });
-    } catch (err) {
+    } catch  {
       toast.error('Failed to save rules.', { id: loadId });
     }
   };

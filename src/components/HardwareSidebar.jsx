@@ -1,5 +1,4 @@
-import React from 'react';
-import { Cpu, Activity, Zap, Layers, BarChart2, Monitor, Radio } from 'lucide-react';
+import { Cpu, Zap, Layers, BarChart2, Monitor, Radio } from 'lucide-react';
 
 export default function HardwareSidebar() {
   const onDragStart = (event, nodeData) => {
