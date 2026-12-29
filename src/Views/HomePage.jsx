@@ -1,55 +1,7 @@
-import { useState, useEffect,useMemo } from "react";
+import { useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-function LightningCursor() {
-  const [pos, setPos] = useState({ x: 0, y: 0 });
 
-  useEffect(() => {
-    const move = (e) => {
-      setPos({
-        x: e.clientX,
-        y: e.clientY,
-      });
-    };
-
-    window.addEventListener("mousemove", move);
-
-    return () => {
-      window.removeEventListener("mousemove", move);
-    };
-  }, []);
-
-  return (
-    <motion.div
-      animate={{
-        x: pos.x - 12,
-        y: pos.y - 12,
-      }}
-      transition={{
-        type: "spring",
-        stiffness: 500,
-        damping: 28,
-        mass: 0.2,
-      }}
-      className="fixed top-0 left-0 z-[9999] pointer-events-none"
-    >
-      <motion.div
-        animate={{
-          scale: [1, 1.15, 1],
-          opacity: [0.85, 1, 0.85],
-        }}
-        transition={{
-          duration: 0.8,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-        className="text-[22px] drop-shadow-[0_0_12px_rgba(14,165,233,0.9)]"
-      >
-        ⚡
-      </motion.div>
-    </motion.div>
-  );
-}
 const devices = [
   { id: "SEN-0042", name: "Temp Sensor A1",   loc: "Warehouse A",     status: "online",  temp: "22.4°", hum: "61%", bat: "94%" },
   { id: "GW-019",   name: "Gateway Node 19",  loc: "Zone B — Roof",   status: "online",  temp: "—",     hum: "—",   bat: "AC"  },
@@ -112,7 +64,7 @@ function DeviceCard({ device, index }) {
       exit={{ opacity: 0, scale: 0.9 }}
       transition={{ duration: 0.8, delay: 0.5 + index * 0.1, ease: "easeOut" }}
       whileHover={{ y: -5, boxShadow: "0 10px 25px -5px rgba(14, 165, 233, 0.15)" }}
-      className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4 hover:border-[#0EA5E9] transition-all duration-200 cursor-none"
+      className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4 hover:border-[#0EA5E9] transition-all duration-200"
     >
       <div className="flex items-center justify-between mb-2">
         <span className="text-xl">🌡️</span>
@@ -135,10 +87,7 @@ export default function HomePage() {
   );
 
   return (
-
-    
-    <div className="relative bg-[#F8FAFC] text-[#0F172A] min-h-screen overflow-x-hidden cursor-none">
-      <LightningCursor />
+    <div className="relative bg-[#F8FAFC] text-[#0F172A] min-h-screen overflow-x-hidden">
       {/* ── LAYERED BACKGROUND ANIMATION ── */}
       <div className="fixed inset-0 -z-10 pointer-events-none">
         <motion.div
@@ -147,7 +96,7 @@ export default function HomePage() {
             opacity: [0.1, 0.3, 0.1],
             x: [0, 100, 0]
           }}
-          transition={{ duration: 25, repeat: Infinity, ease: "linear" }} // Kept very slow for background
+          transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
           className="absolute top-[-10%] left-[-10%] w-[600px] h-[600px] bg-sky-300/30 blur-[120px] rounded-full"
         />
         <motion.div
@@ -167,7 +116,7 @@ export default function HomePage() {
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.5, ease: "easeOut" }} // Added 0.5s delay
+            transition={{ duration: 0.8, delay: 0.5, ease: "easeOut" }}
             className="flex items-center gap-2 bg-[#0EA5E9]/10 border border-[#0EA5E9]/30 text-[#0EA5E9] text-xs font-medium px-3 py-1.5 rounded-full mb-6"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-[#0EA5E9] animate-pulse inline-block" />
@@ -177,7 +126,7 @@ export default function HomePage() {
           <motion.h1
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.7, ease: "easeOut" }} // Deliberately staggered after the badge
+            transition={{ duration: 0.8, delay: 0.7, ease: "easeOut" }}
             className="text-[clamp(2.5rem,5vw,4.5rem)] font-bold leading-[1.05] tracking-[-2px] text-[#0F172A] max-w-2xl mb-5"
             style={{ fontFamily: "'Space Grotesk', sans-serif" }}
           >
@@ -187,7 +136,7 @@ export default function HomePage() {
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.9, ease: "easeOut" }} // Further staggered
+            transition={{ duration: 0.8, delay: 0.9, ease: "easeOut" }}
             className="text-lg text-slate-500 max-w-xl leading-relaxed mb-10"
           >
             MACRO gives engineering teams a unified platform to monitor, automate, and architect their connected device networks at scale.
@@ -221,7 +170,7 @@ export default function HomePage() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.5, ease: "easeOut" }} // Delayed scroll-in
+          transition={{ duration: 0.8, delay: 0.5, ease: "easeOut" }}
           className="grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-[#E2E8F0] border-y border-[#E2E8F0] bg-white/80 backdrop-blur-md"
         >
           {[
@@ -273,7 +222,7 @@ export default function HomePage() {
             <motion.div 
               initial={{ opacity: 0, x: -20 }} 
               whileInView={{ opacity: 1, x: 0 }} 
-              transition={{ duration: 0.8, delay: 0.5, ease: "easeOut" }} // Scroll delay
+              transition={{ duration: 0.8, delay: 0.5, ease: "easeOut" }}
               className="bg-white border border-[#E2E8F0] rounded-2xl overflow-hidden"
             >
               <div className="px-5 py-4 border-b border-[#E2E8F0] font-semibold">Recent Events</div>
@@ -289,7 +238,7 @@ export default function HomePage() {
             <motion.div 
               initial={{ opacity: 0, x: 20 }} 
               whileInView={{ opacity: 1, x: 0 }} 
-              transition={{ duration: 0.8, delay: 0.6, ease: "easeOut" }} // Staggered slightly after events
+              transition={{ duration: 0.8, delay: 0.6, ease: "easeOut" }}
               className="bg-white border border-[#E2E8F0] rounded-2xl p-5"
             >
               <div className="font-semibold mb-4">Resource Usage</div>
@@ -304,7 +253,7 @@ export default function HomePage() {
                       initial={{ width: 0 }}
                       whileInView={{ width: `${pct}%` }}
                       viewport={{ once: true }}
-                      transition={{ duration: 1.5, delay: 0.8, ease: "easeOut" }} // Much slower fill rate, delayed start
+                      transition={{ duration: 1.5, delay: 0.8, ease: "easeOut" }}
                       className={`h-full ${color}`}
                     />
                   </div>
