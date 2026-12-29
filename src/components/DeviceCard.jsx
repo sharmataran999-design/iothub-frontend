@@ -55,7 +55,7 @@ export default function DeviceCard({ device, onRefresh, onDesignCanvas, onAutoma
   // 2. Setup WebSocket for instant commands (only reconnect if device.id changes)
   useEffect(() => {
     const host =
-      window.location.hostname === 'localhost' ? 'localhost:8000' : 'macro-iot.onrender.com';
+      window.location.hostname === 'localhost' ? 'localhost:8000' : 'https://iothub-backend2-1.onrender.com';
     const wsProtocol = host === 'localhost:8000' ? 'ws:' : 'wss:';
     const wsUrl = `${wsProtocol}//${host}/ws/hardware/${device.id}/`;
 
