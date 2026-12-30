@@ -15,8 +15,11 @@ export default function LoginView() {
     setError('');
 
     try {
-      // Hitting the live Django auth endpoint
-      const response = await api.post('auth/login/', { username, password });
+      // Hitting the full live Django auth endpoint directly
+      const response = await api.post(
+        'https://iothub-backend2-1.onrender.com/api/v1/auth/login/',
+        { username, password }
+      );
       
       // Storing the tokens
       localStorage.setItem('access_token', response.data.access);
